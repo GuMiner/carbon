@@ -9,7 +9,7 @@
   "author": "",
   "license": "AGPL-3.0",
   "devDependencies": {
-    "esbuild": "0.25.4",
+    "esbuild": "0.28.1",
     "sass": "1.89.0",
     "typescript": "5.8.3"
   },
