@@ -2,7 +2,6 @@
 <main class="container">
   <h1>{{ .Title }}</h1>
   <p>{{ .Description }}</p>
-
   {{ if .Params.games }}
   <div class="container" style="text-align: center;">
     {{ range .Params.games }}
@@ -17,7 +16,18 @@
       </footer>
     </article>
     {{ end }}
+    
+    <article class="project-image-card align-left">
+      <canvas id="glass-canvas" style="width:320px;height:310px;" class="relative-position"></canvas>
+      </a>
+      <footer>
+        <div class="grid no-grid-wrap">
+          Animated WebGL Spheres
+        </div>
+      </footer>
+    </article>
   </div>
   {{ end }}
 </main>
 {{ end }}
+

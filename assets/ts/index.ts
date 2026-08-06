@@ -35,4 +35,8 @@ window.addEventListener('load', () =>
         // Use saved settings to reset theme
         toggleTheme();
     }
+
+    // Initialize the WebGL logo canvas on the home page
+    import('./logo');
 });
+
