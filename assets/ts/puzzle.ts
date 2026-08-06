@@ -97,30 +97,6 @@ function anagramQuery(queryStr: string): any[] {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Crossword Search                                                   */
-/* ------------------------------------------------------------------ */
-
-function crosswordSearch(queryStr: string): void {
-    const q = queryStr.toUpperCase();
-    if (q.length === 0) {
-        clearCrossword();
-        return;
-    }
-
-    const questions = query(
-        "SELECT clue || ' ⩥ ' || answer AS qa FROM crosswords WHERE clue LIKE ? ORDER BY clue LIMIT ?",
-        [q, LIMIT]
-    );
-    const answers = query(
-        "SELECT clue || ' ⩥ ' || answer AS qa FROM crosswords WHERE answer LIKE ? ORDER BY answer LIMIT ?",
-        [q, LIMIT]
-    );
-
-    showCrossword("questions", questions.map(r => r.qa), LIMIT);
-    showCrossword("answers", answers.map(r => r.qa), LIMIT);
-}
-
-/* ------------------------------------------------------------------ */
 /*  Thesaurus / Homophones                                             */
 /* ------------------------------------------------------------------ */
 
@@ -432,14 +408,6 @@ window.addEventListener("DOMContentLoaded", async () => {
     }, 125);
     wordInput.addEventListener("input", onWordChange);
     anagramCb.addEventListener("change", onWordChange);
-
-    // Crossword Search
-    const cwInput = document.getElementById("crosswordQuery") as HTMLInputElement;
-    const onCwChange = debounce(async () => {
-        await ensureDb();
-        crosswordSearch(cwInput.value);
-    }, 125);
-    cwInput.addEventListener("input", onCwChange);
 
     // Thesaurus / Homophones
     const extraInput = document.getElementById("wordExtraQuery") as HTMLInputElement;
