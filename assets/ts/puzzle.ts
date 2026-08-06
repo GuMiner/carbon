@@ -85,7 +85,7 @@ function anagramQuery(queryStr: string): any[] {
     }
 
     let sql = `SELECT word FROM words WHERE (LENGTH(word) = ${queryStr.length})`;
-    const comparison = "_" in queryStr ? ">=" : "=";
+    const comparison = queryStr.includes("_")  ? ">=" : "=";
     for (const key of Object.keys(lookup)) {
         const value = lookup[key];
         if (key !== "_") {
